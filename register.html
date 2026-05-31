@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: linear-gradient(120deg,#1e3c72,#2a5298);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.box {
+    width: 350px;
+    padding: 30px;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    color: white;
+}
+
+h2 {
+    text-align: center;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 8px;
+    outline: none;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: white;
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #ddd;
+}
+
+a {
+    color: #fff;
+    display: block;
+    text-align: center;
+    margin-top: 10px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="box">
+    <h2>Register</h2>
+
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+
+    <button onclick="register()">Create Account</button>
+
+    <a href="index.html">Already have account? Login</a>
+</div>
+
+<script>
+function register() {
+    let username = document.getElementById("username").value;
+    let password = document.getElementById("password").value;
+
+    if(username === "" || password === "") {
+        alert("Iltimos hamma maydonni to'ldiring!");
+        return;
+    }
+
+    // user object
+    let user = {
+        username: username,
+        password: password
+    };
+
+    // localStorage ga saqlash
+    localStorage.setItem("user", JSON.stringify(user));
+
+    alert("Account yaratildi!");
+
+    // login sahifaga o'tish
+    window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>

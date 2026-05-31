@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yangiliklar - KinoTeatr</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial,sans-serif;
+        }
+
+        body{
+            background:#0b0b0b;
+            color:white;
+        }
+
+        /* NAVBAR */
+        nav{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:20px 8%;
+            background:#111;
+            position:sticky;
+            top:0;
+            z-index:1000;
+        }
+
+        .logo{
+            font-size:28px;
+            font-weight:bold;
+            color:#ff4d00;
+        }
+
+        nav ul{
+            display:flex;
+            gap:20px;
+            list-style:none;
+        }
+
+        nav a{
+            color:white;
+            text-decoration:none;
+            transition:.3s;
+        }
+
+        nav a:hover{
+            color:#ff4d00;
+        }
+
+        /* CHIQISH */
+        .logout{
+            background:red;
+            padding:10px 18px;
+            border:none;
+            color:white;
+            border-radius:8px;
+            cursor:pointer;
+        }
+
+        /* HERO */
+        .hero{
+            padding:60px 10%;
+            text-align:center;
+            background:linear-gradient(120deg,#111,#1a1a1a);
+        }
+
+        .hero h1{
+            font-size:50px;
+            color:#ff4d00;
+        }
+
+        /* NEWS GRID */
+        .news{
+            padding:60px 10%;
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+            gap:25px;
+        }
+
+        .card{
+            background:#1a1a1a;
+            border-radius:15px;
+            overflow:hidden;
+            cursor:pointer;
+            transition:.3s;
+        }
+
+        .card:hover{
+            transform:translateY(-10px);
+        }
+
+        .card img{
+            width:100%;
+            height:180px;
+            object-fit:cover;
+        }
+
+        .card-content{
+            padding:15px;
+        }
+
+        .card h3{
+            color:#ff4d00;
+            margin-bottom:10px;
+        }
+
+        .card p{
+            color:#ccc;
+            font-size:14px;
+        }
+
+        /* MODAL */
+        .modal{
+            display:none;
+            position:fixed;
+            top:0;
+            left:0;
+            width:100%;
+            height:100%;
+            background:rgba(0,0,0,.8);
+            justify-content:center;
+            align-items:center;
+        }
+
+        .modal-content{
+            background:#1a1a1a;
+            padding:30px;
+            border-radius:15px;
+            max-width:500px;
+            text-align:center;
+        }
+
+        .close{
+            background:red;
+            padding:8px 15px;
+            border:none;
+            color:white;
+            margin-top:20px;
+            cursor:pointer;
+            border-radius:8px;
+        }
+
+        /* FOOTER */
+        footer{
+            text-align:center;
+            padding:30px;
+            background:#111;
+            margin-top:40px;
+            color:#aaa;
+        }
+
+        @media(max-width:600px){
+            .hero h1{font-size:32px;}
+            nav ul{display:none;}
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+    <div class="logo">🎬 KinoTeatr</div>
+
+    <ul>
+        <li><a href="index.html">Bosh sahifa</a></li>
+        <li><a href="afisha.html">Afisha</a></li>
+        <li><a href="yangiliklar.html">Yangiliklar</a></li>
+    </ul>
+
+    <button class="logout" onclick="logout()">Chiqish</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <h1>🔥 So‘nggi Yangiliklar</h1>
+    <p>Kino olamidagi eng yangi yangiliklar va premyeralar</p>
+</section>
+
+<!-- NEWS -->
+<section class="news">
+
+    <div class="card" onclick="openModal('Dune: Part Two premyerasi yaqinlashmoqda!')">
+        <img src="https://image.tmdb.org/t/p/w500/8b8R8l88Qje9dn9OE8PY05Nxl1X.jpg">
+        <div class="card-content">
+            <h3>Dune 2</h3>
+            <p>Eng kutilgan film premyerasi tez orada...</p>
+        </div>
+    </div>
+
+    <div class="card" onclick="openModal('Avatar 3 yangi rekordlar o‘rnatishi kutilmoqda!')">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSNYtdOaZ31Z_pesLVaPnZ0VQ1m5w-7wADgVQ&s">
+        <div class="card-content">
+            <h3>Avatar 3</h3>
+            <p>James Cameron yana tarix yozmoqda...</p>
+        </div>
+    </div>
+
+    <div class="card" onclick="openModal('Deadpool & Wolverine treyleri chiqdi!')">
+        <img src="https://image.tmdb.org/t/p/w500/8cdWjvZQUExUUTzyp4t6EDMubfO.jpg">
+        <div class="card-content">
+            <h3>Deadpool & Wolverine</h3>
+            <p>Marvel muxlislari uchun katta yangilik...</p>
+        </div>
+    </div>
+
+</section>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+    <div class="modal-content">
+        <h2>Yangilik</h2>
+        <p id="modalText"></p>
+        <button class="close" onclick="closeModal()">Yopish</button>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    © 2026 KinoTeatr - Barcha huquqlar himoyalangan
+</footer>
+
+<script>
+function logout(){
+    if(confirm("Chiqmoqchimisiz?")){
+        window.location.href = "index.html";
+    }
+}
+
+function openModal(text){
+    document.getElementById("modalText").innerText = text;
+    document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal(){
+    document.getElementById("modal").style.display = "none";
+}
+</script>
+
+</body>
+</html>
