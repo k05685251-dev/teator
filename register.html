@@ -6,58 +6,119 @@
 <title>Register</title>
 
 <style>
-body {
-    margin: 0;
-    font-family: Arial;
-    background: linear-gradient(120deg,#1e3c72,#2a5298);
-    height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
 }
 
-.box {
-    width: 350px;
-    padding: 30px;
-    background: rgba(255,255,255,0.1);
-    backdrop-filter: blur(10px);
-    border-radius: 15px;
-    color: white;
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(
+        135deg,
+        #000000,
+        #141e30,
+        #243b55
+    );
+    overflow:hidden;
 }
 
-h2 {
-    text-align: center;
+.box{
+    width:400px;
+    padding:40px;
+    border-radius:25px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(20px);
+    border:1px solid rgba(255,255,255,0.2);
+    box-shadow:
+        0 0 20px rgba(0,255,255,.2),
+        0 0 40px rgba(0,255,255,.15);
+    animation:float 3s ease-in-out infinite;
 }
 
-input {
-    width: 100%;
-    padding: 12px;
-    margin: 10px 0;
-    border: none;
-    border-radius: 8px;
-    outline: none;
+@keyframes float{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-10px);
+    }
 }
 
-button {
-    width: 100%;
-    padding: 12px;
-    border: none;
-    border-radius: 8px;
-    background: white;
-    color: black;
-    font-weight: bold;
-    cursor: pointer;
+h2{
+    text-align:center;
+    color:#fff;
+    margin-bottom:25px;
+    font-size:32px;
 }
 
-button:hover {
-    background: #ddd;
+input{
+    width:100%;
+    padding:14px;
+    margin:12px 0;
+    border:none;
+    outline:none;
+    border-radius:12px;
+    background:rgba(255,255,255,.1);
+    color:white;
+    font-size:16px;
+    transition:.3s;
 }
 
-a {
-    color: #fff;
-    display: block;
-    text-align: center;
-    margin-top: 10px;
+input::placeholder{
+    color:#ccc;
+}
+
+input:focus{
+    box-shadow:0 0 15px #00ffff;
+    transform:scale(1.02);
+}
+
+button{
+    width:100%;
+    padding:14px;
+    margin-top:15px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(
+        90deg,
+        #00c6ff,
+        #0072ff
+    );
+    color:white;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    transform:translateY(-3px);
+    box-shadow:0 0 20px #00c6ff;
+}
+
+a{
+    display:block;
+    text-align:center;
+    margin-top:20px;
+    text-decoration:none;
+    color:#00c6ff;
+    transition:.3s;
+}
+
+a:hover{
+    color:white;
+}
+
+@media(max-width:450px){
+    .box{
+        width:90%;
+        padding:30px;
+    }
 }
 </style>
 

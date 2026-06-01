@@ -1,203 +1,384 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KinoTeatr</title>
-    <link rel="stylesheet" href="afisha.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KinoTeatr</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#111;
+    color:#fff;
+    line-height:1.6;
+}
+
+.logo{
+    text-align:center;
+    background:#000;
+    color:#e50914;
+    padding:20px;
+    font-size:35px;
+    font-weight:bold;
+}
+
+ul{
+    list-style:none;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:30px;
+    background:#1a1a1a;
+    padding:15px;
+}
+
+ul li a{
+    text-decoration:none;
+    color:white;
+    font-size:18px;
+    font-weight:bold;
+    padding:10px 20px;
+    border-radius:8px;
+    transition:.3s;
+}
+
+ul li a:hover{
+    background:#e50914;
+}
+
+.hero{
+    min-height:80vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:40px;
+    background:linear-gradient(
+        rgba(0,0,0,.7),
+        rgba(0,0,0,.7)
+    );
+}
+
+.hero-content{
+    max-width:900px;
+}
+
+.hero h1{
+    font-size:55px;
+    margin-bottom:20px;
+}
+
+.hero p{
+    margin-bottom:15px;
+}
+
+button{
+    margin-top:20px;
+    padding:12px 30px;
+    border:none;
+    border-radius:8px;
+    background:#e50914;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#ff2636;
+}
+
+section{
+    padding:60px 10%;
+}
+
+section h2{
+    text-align:center;
+    color:#e50914;
+    margin-bottom:30px;
+}
+
+.about,
+.premiere,
+.faq,
+.contact{
+    background:#181818;
+    margin:20px;
+    border-radius:10px;
+}
+
+.features{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.feature-box{
+    background:#1f1f1f;
+    padding:20px;
+    border-radius:10px;
+    transition:.3s;
+}
+
+.feature-box:hover{
+    transform:translateY(-5px);
+}
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px;
+}
+
+.stat-item{
+    background:#1f1f1f;
+    padding:20px;
+    text-align:center;
+    border-radius:10px;
+}
+
+.stat-item h3{
+    color:#e50914;
+    font-size:35px;
+}
+
+.premiere ul{
+    display:block;
+    background:none;
+    padding:0;
+    margin-top:20px;
+}
+
+.premiere li{
+    padding:10px 0;
+}
+
+.reviews{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.review{
+    background:#1f1f1f;
+    padding:20px;
+    border-radius:10px;
+}
+
+.review span{
+    color:#e50914;
+}
+
+.faq h3{
+    color:#e50914;
+    margin-top:20px;
+}
+
+.contact{
+    text-align:center;
+}
+
+footer{
+    background:#000;
+    text-align:center;
+    padding:30px;
+    margin-top:30px;
+}
+
+footer h3{
+    color:#e50914;
+    margin-bottom:10px;
+}
+
+@media(max-width:768px){
+
+    ul{
+        flex-direction:column;
+        gap:10px;
+    }
+
+    .hero h1{
+        font-size:35px;
+    }
+
+    section{
+        padding:40px 20px;
+    }
+}
+</style>
+
 </head>
 <body>
 
+<div class="logo">🎬 KinoTeatr</div>
+
+<ul>
+    <li><a href="index.html">Bosh sahifa</a></li>
+    <li><a href="afisha.html">Afisha</a></li>
+    <li><a href="yangiliklar.html">Yangiliklar</a></li>
+</ul>
+
 <header>
-    <section class="hero">
-        <div class="hero-content">
-            <h1>🎬 Kino Olamiga Xush Kelibsiz</h1>
+<section class="hero">
+<div class="hero-content">
 
-            <p>
-                Eng yangi filmlar, mashhur seriallar va jahon kinematografiyasining
-                eng sara asarlarini bizning platformamizda tomosha qiling.
-                Yuqori sifat, zamonaviy interfeys va qulay xizmatlar orqali
-                kino olamining haqiqiy zavqini his eting.
-            </p>
+<h1>🎬 Kino Olamiga Xush Kelibsiz</h1>
 
-            <p>
-                Har hafta yangi premyeralar, maxsus namoyishlar va eksklyuziv
-                kontentlar qo'shib boriladi. Endi sevimli filmlaringizni topish,
-                chipta xarid qilish va o'rindiq tanlash yanada oson.
-            </p>
+<p>
+Eng yangi filmlar, mashhur seriallar va jahon
+kinematografiyasining eng sara asarlarini bizning
+platformamizda tomosha qiling.
+</p>
 
-            <button type="button">Barcha Kinolar</button>
-        </div>
-    </section>
+<p>
+Har hafta yangi premyeralar, maxsus namoyishlar
+va eksklyuziv kontentlar qo‘shib boriladi.
+</p>
+
+<button>Barcha Kinolar</button>
+
+</div>
+</section>
 </header>
 
 <main>
 
-    <section class="about">
-        <h2>Biz Haqimizda</h2>
+<section class="about">
+<h2>Biz Haqimizda</h2>
 
-        <p>
-            Bizning kino markazimiz zamonaviy texnologiyalar asosida tashkil
-            etilgan bo'lib, tomoshabinlarga eng yuqori darajadagi kino tajribasini
-            taqdim etadi. Sifatli ekranlar, kuchli ovoz tizimlari va qulay
-            o'rindiqlar orqali har bir filmni unutilmas tarzda tomosha qilishingiz mumkin.
-        </p>
+<p>
+Bizning kino markazimiz zamonaviy texnologiyalar
+asosida tashkil etilgan bo‘lib, tomoshabinlarga
+eng yuqori darajadagi kino tajribasini taqdim etadi.
+</p>
+</section>
 
-        <p>
-            Saytimiz orqali istalgan vaqtda filmlar jadvalini ko'rishingiz,
-            premyeralardan xabardor bo'lishingiz hamda bir necha soniya ichida
-            chipta bron qilishingiz mumkin.
-        </p>
-    </section>
+<section>
+<h2>Nima Uchun Biz?</h2>
 
-    <section class="features">
-        <h2>Nima Uchun Biz?</h2>
+<div class="features">
 
-        <div class="feature-box">
-            <h3>🎥 Eng Yangi Premyeralar</h3>
-            <p>
-                Jahon va mahalliy kino industriyasining eng yangi filmlari
-                birinchi bo'lib bizda namoyish etiladi.
-            </p>
-        </div>
+<div class="feature-box">
+<h3>🎥 Eng Yangi Premyeralar</h3>
+<p>Eng yangi filmlar birinchi bo‘lib bizda.</p>
+</div>
 
-        <div class="feature-box">
-            <h3>💺 Qulay O'rindiqlar</h3>
-            <p>
-                Zamonaviy va yumshoq kreslolar sizga maksimal qulaylik yaratadi.
-            </p>
-        </div>
+<div class="feature-box">
+<h3>💺 Qulay O‘rindiqlar</h3>
+<p>Zamonaviy va yumshoq kreslolar.</p>
+</div>
 
-        <div class="feature-box">
-            <h3>🔊 Dolby Atmos Ovoz</h3>
-            <p>
-                Kuchli va tiniq ovoz texnologiyasi film ichida bo'lgandek
-                hissiyot uyg'otadi.
-            </p>
-        </div>
+<div class="feature-box">
+<h3>🔊 Dolby Atmos Ovoz</h3>
+<p>Kuchli va tiniq ovoz texnologiyasi.</p>
+</div>
 
-        <div class="feature-box">
-            <h3>🍿 Fast Food</h3>
-            <p>
-                Popkorn, ichimliklar va turli xil yeguliklar kino zavqini
-                yanada oshiradi.
-            </p>
-        </div>
-    </section>
+<div class="feature-box">
+<h3>🍿 Fast Food</h3>
+<p>Popkorn va ichimliklar mavjud.</p>
+</div>
 
-    <section class="stats">
-        <h2>Bizning Natijalarimiz</h2>
+</div>
+</section>
 
-        <div class="stat-item">
-            <h3>500+</h3>
-            <p>Filmlar</p>
-        </div>
+<section>
+<h2>Bizning Natijalarimiz</h2>
 
-        <div class="stat-item">
-            <h3>120K+</h3>
-            <p>Mijozlar</p>
-        </div>
+<div class="stats">
 
-        <div class="stat-item">
-            <h3>25+</h3>
-            <p>Kino Zallari</p>
-        </div>
+<div class="stat-item">
+<h3>500+</h3>
+<p>Filmlar</p>
+</div>
 
-        <div class="stat-item">
-            <h3>4.9★</h3>
-            <p>O‘rtacha Reyting</p>
-        </div>
-    </section>
+<div class="stat-item">
+<h3>120K+</h3>
+<p>Mijozlar</p>
+</div>
 
-    <section class="premiere">
-        <h2>🔥 Tez Kunda Premyera</h2>
+<div class="stat-item">
+<h3>25+</h3>
+<p>Kino Zallari</p>
+</div>
 
-        <p>
-            Bu oy sizni ajoyib premyeralar kutmoqda. Sarguzasht, fantastika,
-            jangari, komediya va drama janridagi eng kutilgan filmlar
-            katta ekranlarda namoyish etiladi.
-        </p>
+<div class="stat-item">
+<h3>4.9★</h3>
+<p>Reyting</p>
+</div>
 
-        <ul>
-            <li>🎬 Dune: Part Two</li>
-            <li>🎬 Avatar 3</li>
-            <li>🎬 Mission: Impossible</li>
-            <li>🎬 Deadpool & Wolverine</li>
-            <li>🎬 Gladiator II</li>
-        </ul>
-    </section>
+</div>
+</section>
 
-    <section class="reviews">
-        <h2>Tomoshabinlar Fikri</h2>
+<section class="premiere">
+<h2>🔥 Tez Kunda Premyera</h2>
 
-        <div class="review">
-            <h3>⭐⭐⭐⭐⭐</h3>
-            <p>
-                "Ajoyib atmosfera va juda qulay o'rindiqlar.
-                Filmlar sifati ham yuqori."
-            </p>
-            <span>— Azizbek</span>
-        </div>
+<ul>
+<li>🎬 Dune: Part Two</li>
+<li>🎬 Avatar 3</li>
+<li>🎬 Mission: Impossible</li>
+<li>🎬 Deadpool & Wolverine</li>
+<li>🎬 Gladiator II</li>
+</ul>
+</section>
 
-        <div class="review">
-            <h3>⭐⭐⭐⭐⭐</h3>
-            <p>
-                "Chipta olish juda oson. Sayt interfeysi zamonaviy va chiroyli."
-            </p>
-            <span>— Kamronbek</span>
-        </div>
+<section>
+<h2>Tomoshabinlar Fikri</h2>
 
-        <div class="review">
-            <h3>⭐⭐⭐⭐⭐</h3>
-            <p>
-                "Dolby Atmos ovoz tizimi haqiqatan ham zo'r ekan."
-            </p>
-            <span>— Jasur</span>
-        </div>
-    </section>
+<div class="reviews">
 
-    <section class="faq">
-        <h2>Ko'p So'raladigan Savollar</h2>
+<div class="review">
+<h3>⭐⭐⭐⭐⭐</h3>
+<p>Ajoyib atmosfera va qulay o‘rindiqlar.</p>
+<span>— Azizbek</span>
+</div>
 
-        <h3>Chipta qanday olinadi?</h3>
-        <p>
-            Filmni tanlang, seans vaqtini belgilang, o'rindiq tanlang va
-            to'lovni amalga oshiring.
-        </p>
+<div class="review">
+<h3>⭐⭐⭐⭐⭐</h3>
+<p>Chipta olish juda oson.</p>
+<span>— Kamronbek</span>
+</div>
 
-        <h3>To'lov usullari qanday?</h3>
-        <p>
-            UzCard, Humo, Visa va MasterCard kartalari orqali to'lov qilishingiz mumkin.
-        </p>
+<div class="review">
+<h3>⭐⭐⭐⭐⭐</h3>
+<p>Dolby Atmos ovozi juda zo‘r.</p>
+<span>— Jasur</span>
+</div>
 
-        <h3>O'rindiqni oldindan tanlash mumkinmi?</h3>
-        <p>
-            Ha, chipta xarid qilish jarayonida zal sxemasidan o'rindiq tanlashingiz mumkin.
-        </p>
-    </section>
+</div>
+</section>
 
-    <section class="contact">
-        <h2>Biz Bilan Bog'laning</h2>
+<section class="faq">
+<h2>Ko‘p So‘raladigan Savollar</h2>
 
-        <p>📍 Toshkent shahri, Amir Temur ko'chasi 108</p>
-        <p>📞 +998 90 123 45 67</p>
-        <p>📧 info@kinoteatr.uz</p>
+<h3>Chipta qanday olinadi?</h3>
+<p>Filmni tanlang va to‘lovni amalga oshiring.</p>
 
-        <p>
-            Savollaringiz yoki takliflaringiz bo'lsa biz bilan bog'laning.
-            Operatorlarimiz 24/7 xizmat ko'rsatadi.
-        </p>
-    </section>
+<h3>To‘lov usullari qanday?</h3>
+<p>UzCard, Humo, Visa va MasterCard.</p>
+
+<h3>O‘rindiq tanlash mumkinmi?</h3>
+<p>Ha, xarid vaqtida tanlashingiz mumkin.</p>
+</section>
+
+<section class="contact">
+<h2>Biz Bilan Bog‘laning</h2>
+
+<p>📍 Toshkent shahri</p>
+<p>📞 +998 90 123 45 67</p>
+<p>📧 info@kinoteatr.uz</p>
+
+</section>
 
 </main>
 
 <footer>
-    <h3>🎥 KinoTeatr</h3>
-
-    <p>
-        © 2026 Barcha huquqlar himoyalangan.
-        Eng yaxshi kino tajribasi siz uchun.
-    </p>
+<h3>🎥 KinoTeatr</h3>
+<p>© 2026 Barcha huquqlar himoyalangan.</p>
 </footer>
 
 </body>

@@ -4,17 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kino Janrlari</title>
-<nav>
-    <div class="logo">🎬 KinoTeatr</div>
 
-    <ul>
-        <li><a href="index.html">Bosh sahifa</a></li>
-        <li><a href="afisha.html">Afisha</a></li>
-        <li><a href="yangiliklar.html">Yangiliklar</a></li>
-    </ul>
-
-    <button class="logout" onclick="logout()">Chiqish</button>
-</nav>
 <style>
 *{
     margin:0;
@@ -28,6 +18,60 @@ body{
     color:white;
 }
 
+/* NAVBAR */
+.navbar{
+    background:#000;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 40px;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    color:#e50914;
+    font-size:32px;
+    font-weight:bold;
+}
+
+.menu{
+    list-style:none;
+    display:flex;
+    gap:25px;
+}
+
+.menu li a{
+    text-decoration:none;
+    color:white;
+    font-size:18px;
+    font-weight:bold;
+    padding:10px 18px;
+    border-radius:8px;
+    transition:.3s;
+}
+
+.menu li a:hover{
+    background:#e50914;
+}
+
+.logout{
+    background:#e50914;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:16px;
+    transition:.3s;
+}
+
+.logout:hover{
+    background:#ff2f3f;
+}
+
+/* HEADER */
 header{
     height:50vh;
     background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),
@@ -45,6 +89,12 @@ header h1{
     color:#ff4d00;
 }
 
+header p{
+    margin-top:10px;
+    font-size:20px;
+}
+
+/* CONTENT */
 .container{
     padding:60px 8%;
 }
@@ -78,16 +128,56 @@ header h1{
     color:#ccc;
 }
 
+/* FOOTER */
 footer{
     text-align:center;
     padding:30px;
     margin-top:50px;
     background:#111;
 }
+
+footer h3{
+    color:#e50914;
+    margin-bottom:10px;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+
+    .navbar{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    .menu{
+        flex-direction:column;
+        align-items:center;
+    }
+
+    header h1{
+        font-size:40px;
+    }
+
+    header p{
+        font-size:16px;
+    }
+}
 </style>
 
 </head>
 <body>
+
+<nav class="navbar">
+    <div class="logo">🎬 KinoTeatr</div>
+
+    <ul class="menu">
+        <li><a href="index.html">Bosh sahifa</a></li>
+        <li><a href="afisha.html">Afisha</a></li>
+        <li><a href="yangiliklar.html">Yangiliklar</a></li>
+    </ul>
+
+    <button class="logout">Chiqish</button>
+</nav>
 
 <header>
     <div>
